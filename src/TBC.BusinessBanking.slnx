@@ -1,4 +1,0 @@
-<Solution>
-  <Project Path="../tests/TBC.BusinessBanking.IntegrationTests/TBC.BusinessBanking.IntegrationTests.csproj" Id="4a0a05cd-51d2-4859-883f-4fda4f2a2442" />
-  <Project Path="TBC.BusinessBanking/TBC.BusinessBanking.csproj" />
-</Solution>

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../tests/TBC.BusinessApiBanking.IntegrationTests/TBC.BusinessApiBanking.IntegrationTests.csproj" Id="4a0a05cd-51d2-4859-883f-4fda4f2a2442" />
+  <Project Path="TBC.BusinessApiBanking/TBC.BusinessApiBanking.csproj" />
+</Solution>
