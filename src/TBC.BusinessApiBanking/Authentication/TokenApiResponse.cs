@@ -12,5 +12,8 @@ namespace TBC.BusinessApiBanking
 
         [JsonPropertyName("expires_in")]
         public int ExpiresIn { get; set; }
+
+        [JsonPropertyName("scope")]
+        public string Scopes { get; set; }
     }
 }

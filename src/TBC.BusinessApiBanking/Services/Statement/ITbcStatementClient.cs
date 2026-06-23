@@ -7,7 +7,7 @@ namespace TBC.BusinessApiBanking
 {
     public interface ITbcStatementClient
     {
-        [Get("accounts/v1/statements")]
+        [Get("v1/accounts/statements")]
         Task<GetAccountStatementResponse> GetAccountStatementAsync(
             [Query("AccountNumber")] string accountNumber,
             [Query("AccountCurrencyCode")] string accountCurrencyCode,

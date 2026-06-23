@@ -5,9 +5,11 @@ namespace TBC.BusinessApiBanking
     public class TBCBusinessApiBankingClientOptions
     {
         [Required]
+        [MinLength(1)]
         public string ApiKey { get; set; }
 
         [Required]
+        [MinLength(1)]
         public string ApiSecret { get; set; }
 
         [Url]

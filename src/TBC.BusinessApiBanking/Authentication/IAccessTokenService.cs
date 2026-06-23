@@ -5,6 +5,6 @@ namespace TBC.BusinessApiBanking
 {
     public interface IAccessTokenService
     {
-        Task<TokenApiResponse> GetToken(CancellationToken cancellationToken);
+        Task<TokenApiResponse> GetToken(string scope, CancellationToken cancellationToken);
     }
 }

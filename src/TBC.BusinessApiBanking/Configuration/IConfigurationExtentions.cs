@@ -1,11 +1,9 @@
 // Copyright (C) TBC Bank. All Rights Reserved.
 
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Hosting;
 using TBC.BusinessApiBanking;
 using TBC.BusinessApiBanking.Infrastructure.Http;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Options;
 
 namespace Microsoft.Extensions.DependencyInjection
 {
@@ -56,15 +54,19 @@ namespace Microsoft.Extensions.DependencyInjection
                 ApiBaseUrl = section[nameof(TBCBusinessApiBankingClientOptions.ApiBaseUrl)]
             }.ApiBaseUrlOrDefault();
 
-            services.AddTransient<AccessTokenAuthenticationHttpClientDelegatingHandler>();
-
             services.AddRestEaseHttpClient<ITbcStatementClient>(
                 options => options.Address = apiBaseUrl,
-                builder => builder.AddHttpMessageHandler<AccessTokenAuthenticationHttpClientDelegatingHandler>());
+                builder => builder.AddHttpMessageHandler(provider =>
+                    new AccessTokenAuthenticationHttpClientDelegatingHandler(
+                        provider.GetRequiredService<IAccessTokenService>(),
+                        Constants.AccountsScope)));
 
             services.AddRestEaseHttpClient<ITbcMovementClient>(
                 options => options.Address = apiBaseUrl,
-                builder => builder.AddHttpMessageHandler<AccessTokenAuthenticationHttpClientDelegatingHandler>());
+                builder => builder.AddHttpMessageHandler(provider =>
+                    new AccessTokenAuthenticationHttpClientDelegatingHandler(
+                        provider.GetRequiredService<IAccessTokenService>(),
+                        Constants.AccountsScope)));
 
             return services;
         }

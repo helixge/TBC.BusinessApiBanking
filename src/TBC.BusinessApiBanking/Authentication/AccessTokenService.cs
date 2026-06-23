@@ -14,11 +14,12 @@ namespace TBC.BusinessApiBanking
             _oauthClient = oauthClient;
         }
 
-        public async Task<TokenApiResponse> GetToken(CancellationToken cancellationToken)
+        public async Task<TokenApiResponse> GetToken(string scope, CancellationToken cancellationToken)
         {
             var form = new Dictionary<string, string>
             {
-                ["grant_type"] = "client_credentials"
+                ["grant_type"] = "client_credentials",
+                ["scope"] = scope
             };
 
             var response = await _oauthClient

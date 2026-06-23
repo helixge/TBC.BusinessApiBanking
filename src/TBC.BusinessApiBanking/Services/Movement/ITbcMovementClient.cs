@@ -7,7 +7,7 @@ namespace TBC.BusinessApiBanking
 {
     public interface ITbcMovementClient
     {
-        [Get("accounts/v1/movements")]
+        [Get("v1/accounts/movements")]
         Task<GetAccountMovementsResponse> GetAccountMovementsAsync(
             [Query("AccountNumber")] string accountNumber,
             [Query("AccountCurrencyCode")] string accountCurrencyCode,
@@ -18,7 +18,7 @@ namespace TBC.BusinessApiBanking
             [Query("PageSize")] int? pageSize,
             CancellationToken cancellationToken);
 
-        [Get("accounts/v1/movements/{id}")]
+        [Get("v1/accounts/movements/{id}")]
         Task<GetAccountMovementByIdResponse> GetAccountMovementByIdAsync(
             [Path("id")] string id,
             CancellationToken cancellationToken);
