@@ -68,6 +68,13 @@ namespace Microsoft.Extensions.DependencyInjection
                         provider.GetRequiredService<IAccessTokenService>(),
                         Constants.AccountsScope)));
 
+            services.AddRestEaseHttpClient<ITbcTransferClient>(
+                options => options.Address = apiBaseUrl,
+                builder => builder.AddHttpMessageHandler(provider =>
+                    new AccessTokenAuthenticationHttpClientDelegatingHandler(
+                        provider.GetRequiredService<IAccessTokenService>(),
+                        Constants.TransfersScope)));
+
             return services;
         }
     }
