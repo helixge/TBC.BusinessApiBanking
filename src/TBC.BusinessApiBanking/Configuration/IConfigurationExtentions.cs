@@ -1,5 +1,6 @@
 // Copyright (C) TBC Bank. All Rights Reserved.
 
+using System;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
 using TBC.BusinessApiBanking;
@@ -40,19 +41,29 @@ namespace Microsoft.Extensions.DependencyInjection
                 .AddTransient<ITBCBusinessApiBankingClient, TBCBusinessApiBankingClient>();
 
             var section = configuration.GetSection(configurationSectionKey);
-            var oauthUrl = section[nameof(TBCBusinessApiBankingClientOptions.OAuthUrl)];
-            oauthUrl = string.IsNullOrWhiteSpace(oauthUrl) ? Constants.DefaultOAuthUrl : oauthUrl;
-            var apiKey = section[nameof(TBCBusinessApiBankingClientOptions.ApiKey)];
-            var apiSecret = section[nameof(TBCBusinessApiBankingClientOptions.ApiSecret)];
+            var clientOptions = new TBCBusinessApiBankingClientOptions
+            {
+                ApiKey = section[nameof(TBCBusinessApiBankingClientOptions.ApiKey)],
+                ApiSecret = section[nameof(TBCBusinessApiBankingClientOptions.ApiSecret)]
+            };
+
+            if (Enum.TryParse<TbcEnvironment>(
+                section[nameof(TBCBusinessApiBankingClientOptions.Environment)],
+                ignoreCase: true,
+                out var environment))
+            {
+                clientOptions.Environment = environment;
+            }
+
+            var oauthUrl = clientOptions.GetOAuthUrl();
+            var apiKey = clientOptions.ApiKey;
+            var apiSecret = clientOptions.ApiSecret;
 
             services.AddRestEaseHttpClient<ITbcOAuthClient>(
                 options => options.Address = oauthUrl,
                 builder => builder.AddHttpMessageHandler(() => new BasicAuthenticationHttpClientDelegatingHandler(apiKey, apiSecret)));
 
-            var apiBaseUrl = new TBCBusinessApiBankingClientOptions
-            {
-                ApiBaseUrl = section[nameof(TBCBusinessApiBankingClientOptions.ApiBaseUrl)]
-            }.ApiBaseUrlOrDefault();
+            var apiBaseUrl = clientOptions.GetApiBaseUrl();
 
             services.AddRestEaseHttpClient<ITbcStatementClient>(
                 options => options.Address = apiBaseUrl,

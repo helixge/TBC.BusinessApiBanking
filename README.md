@@ -20,15 +20,14 @@ var clientOptions = new TBCBusinessApiBankingClientOptions()
 };
 ```
 
-If you would like to develop on mock data without needing access to production account, configure the URLs accordingly:
+If you would like to develop on mock data without needing access to a production account, target the test environment:
 
 ```csharp
 var clientOptions = new TBCBusinessApiBankingClientOptions()
 {
     ApiKey = "your-api-key",
     ApiSecret = "your-api-secret",
-    OAuthUrl = "https://test-api.tbcbank.ge/oauth/token",
-    ApiBaseUrl = "https://test-api.tbcbank.ge/bab"
+    Environment = TbcEnvironment.Test
 };
 ```
 
@@ -38,11 +37,10 @@ var clientOptions = new TBCBusinessApiBankingClientOptions()
 * **ApiSecret** (string) - **Required**
   Your API secret (consumer secret) provided by TBC Bank.
 
-* **OAuthUrl** (string) - *Optional*
-  Overrides the OAuth token endpoint. Defaults to `https://api.tbcbank.ge/oauth/token`.
-
-* **ApiBaseUrl** (string) - *Optional*
-  Overrides the API base address. Defaults to `https://api.tbcbank.ge/bab/`.
+* **Environment** (`TbcEnvironment`) - *Optional*
+  Selects which TBC Bank endpoints to use. Defaults to `TbcEnvironment.Production`.
+  * `TbcEnvironment.Production` - `https://api.tbcbank.ge`
+  * `TbcEnvironment.Test` - `https://test-api.tbcbank.ge`
 
 ## Account Statement Methods
 
@@ -167,7 +165,17 @@ Add the TBC Business API Banking configuration section to your `appsettings.json
 }
 ```
 
-`OAuthUrl` and `ApiBaseUrl` are optional and only need to be set when overriding the default TBC Bank endpoints.
+`Environment` is optional and defaults to `Production`. If you want to develop against mock data instead of production data, set it to `Test` to target the test environment:
+
+```json
+{
+  "TBCBusinessApiBanking": {
+    "ApiKey": "your-api-key",
+    "ApiSecret": "your-api-secret",
+    "Environment": "Test"
+  }
+}
+```
 
 ### 2. Register Services in Program.cs
 
