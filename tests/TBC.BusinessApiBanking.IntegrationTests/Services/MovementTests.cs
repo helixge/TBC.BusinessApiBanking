@@ -23,8 +23,9 @@ public class MovementTests : ServiceIntegrationTest
         // Assert
         Assert.NotNull(response);
         Assert.NotNull(response.Transaction);
-        Assert.EndsWith(".1", response.Transaction.MovementId);
-        Assert.True(response.Transaction.IsDebit);
+        Assert.Multiple(
+            () => Assert.EndsWith(".1", response.Transaction.MovementId),
+            () => Assert.True(response.Transaction.IsDebit));
     }
 
     [Fact]
@@ -40,8 +41,9 @@ public class MovementTests : ServiceIntegrationTest
         // Assert
         Assert.NotNull(response);
         Assert.NotNull(response.Transaction);
-        Assert.EndsWith(".2", response.Transaction.MovementId);
-        Assert.False(response.Transaction.IsDebit);
+        Assert.Multiple(
+            () => Assert.EndsWith(".2", response.Transaction.MovementId),
+            () => Assert.False(response.Transaction.IsDebit));
     }
 
     [Fact]
@@ -57,8 +59,9 @@ public class MovementTests : ServiceIntegrationTest
         // Assert
         Assert.NotNull(response);
         Assert.NotNull(response.Transaction);
-        Assert.EndsWith(".1", response.Transaction.MovementId);
-        Assert.True(response.Transaction.IsDebit);
+        Assert.Multiple(
+            () => Assert.EndsWith(".1", response.Transaction.MovementId),
+            () => Assert.True(response.Transaction.IsDebit));
     }
 
     [Fact]
@@ -81,8 +84,9 @@ public class MovementTests : ServiceIntegrationTest
 
         // Assert
         Assert.NotNull(response);
-        Assert.Equal(0, response.Total);
-        Assert.Empty(response.Transactions);
+        Assert.Multiple(
+            () => Assert.Equal(0, response.Total),
+            () => Assert.Empty(response.Transactions));
     }
 
     [Fact]
@@ -328,7 +332,8 @@ public class MovementTests : ServiceIntegrationTest
     {
         Assert.NotNull(response.Pager);
         var pager = Assert.Single(response.Pager);
-        Assert.Equal(expectedPageIndex, pager.PageIndex);
-        Assert.Equal(expectedPageSize, pager.PageSize);
+        Assert.Multiple(
+            () => Assert.Equal(expectedPageIndex, pager.PageIndex),
+            () => Assert.Equal(expectedPageSize, pager.PageSize));
     }
 }
