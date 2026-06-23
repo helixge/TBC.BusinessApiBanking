@@ -1,0 +1,40 @@
+name: Pull Request Build and Test
+
+on:
+  pull_request:
+    branches: [ main, master, develop ]
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - '**/*.slnx'
+      - '**/*.csproj'
+      - '.github/workflows/pull-request.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    env:
+      TBCBusinessApiBanking__ApiKey: ${{ secrets.DEVOPS_TEST_APIKEY }}
+      TBCBusinessApiBanking__ApiSecret: ${{ secrets.DEVOPS_TEST_APISECRET }}
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '10.0.x'
+
+    - name: Restore dependencies
+      run: dotnet restore src/TBC.BusinessApiBanking.slnx
+
+    - name: Build
+      run: dotnet build src/TBC.BusinessApiBanking.slnx --no-restore --configuration Release
+
+    - name: Test
+      run: dotnet test src/TBC.BusinessApiBanking.slnx --no-build --configuration Release --verbosity normal --logger "trx;LogFileName=test-results.trx" --collect:"XPlat Code Coverage"
