@@ -23,7 +23,9 @@ public abstract class ServiceIntegrationTest : IDisposable
     private static IHost BuildHost()
     {
         var builder = Host.CreateApplicationBuilder();
+        builder.Configuration.AddJsonFile("appsettings.json");
         builder.Configuration.AddUserSecrets<ServiceIntegrationTest>();
+        builder.Configuration.AddEnvironmentVariables();
         builder.AddTBCBusinessApiBanking();
 
         var host = builder.Build();
