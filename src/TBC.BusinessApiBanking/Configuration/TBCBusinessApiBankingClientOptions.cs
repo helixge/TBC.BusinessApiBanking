@@ -12,34 +12,30 @@ namespace TBC.BusinessApiBanking
         [MinLength(1)]
         public string ApiSecret { get; set; }
 
-        [Url]
-        public string OAuthUrl { get; set; }
+        public TbcEnvironment Environment { get; set; }
 
-        [Url]
-        public string ApiBaseUrl { get; set; }
-
-        public string OAuthUrlOrDefault()
+        public string GetOAuthUrl()
         {
-            if (string.IsNullOrWhiteSpace(OAuthUrl))
+            switch (Environment)
             {
-                return Constants.DefaultOAuthUrl;
+                case TbcEnvironment.Test:
+                    return Constants.TestOAuthUrl;
+                case TbcEnvironment.Production:
+                default:
+                    return Constants.ProductionOAuthUrl;
             }
-
-            return OAuthUrl;
         }
 
-        public string ApiBaseUrlOrDefault()
+        public string GetApiBaseUrl()
         {
-            if (string.IsNullOrWhiteSpace(ApiBaseUrl))
+            switch (Environment)
             {
-                return Constants.DefaultBaseUrl;
+                case TbcEnvironment.Test:
+                    return Constants.TestBaseUrl;
+                case TbcEnvironment.Production:
+                default:
+                    return Constants.ProductionBaseUrl;
             }
-
-            if (ApiBaseUrl.EndsWith("/") is false)
-            {
-                return $"{ApiBaseUrl}/";
-            }
-            return ApiBaseUrl;
         }
     }
 }
